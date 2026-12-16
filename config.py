@@ -8,10 +8,6 @@ class Config:
 	CSRF_ENABLED = True
 	ASSETS_DEBUG = False
 
-	# Not needed for now:
-	# STRIPE_PUBLISHABLE_KEY = os.getenv("LIVE_STRIPE_PUBLISHABLE_KEY")
-	# STRIPE_SECRET_KEY =  os.getenv("LIVE_STRIPE_SECRET_KEY")
-
 class ProductionConfig(Config):
 	pass
 
@@ -20,7 +16,4 @@ class DevelopmentConfig(Config):
 	DEVELOPMENT = True
 	TEMPLATES_AUTO_RELOAD = True
 	ASSETS_DEBUG = True
-	
-	# Not needed for now:
-	# STRIPE_PUBLISHABLE_KEY = os.getenv("TEST_STRIPE_PUBLISHABLE_KEY")
-	# STRIPE_SECRET_KEY =  os.getenv("TEST_STRIPE_SECRET_KEY")
+
