@@ -1,0 +1,13 @@
+<h2 class="section_title">Recent Work</h2>
+
+<div class="portfolio_wrapper">	
+
+	{% with cat_url=cat_url %} {% include 'categories.html' %} {% endwith %}
+
+	{% include 'search.html' %}
+
+	<div class="htmx-indicator loading_spinner"></div>
+
+	{% include 'portfolio.html' %}
+
+</div>

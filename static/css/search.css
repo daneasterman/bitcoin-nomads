@@ -1,0 +1,33 @@
+.search_form {
+  margin-bottom: 4rem;
+	display: flex;
+	justify-content: center;
+}
+
+.input_wrapper {  position: relative; }
+
+form .input_search {
+	font-size: 1.26rem;
+	font-family: "Poppins", sans-serif;
+  height: auto;
+  padding: 12px 12px 12px 55px;
+  cursor: auto;	
+	border: 2px solid rgba(144,146,148,0.2);  
+  border-radius: 3px;
+	outline-width: 2px;
+  outline-color: #5D16A5;
+	width: 100%;
+}
+
+.input_wrapper svg {
+  color: #5D16A5;
+  left: 26px;
+  top: 21px;
+  position: absolute;
+  font-size: 18px;
+}
+
+/* Desktop */
+@media screen and (min-width: 700px) {  
+	form .input_search { width: 500px; }
+}

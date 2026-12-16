@@ -1,0 +1,21 @@
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Boilerplate Project" />
+  <meta name="author" content="Boilerplate Project" />
+  <title>Boilerplate Project</title>    
+  <!-- HTMX v1.9.2 -->
+  <script src="{{ url_for('static', filename='js/vendor/htmx-1.9.2.min.js') }}"></script>
+  <!-- Reset -->  
+	<link href="{{ url_for('static', filename='css/minireset.min.css') }}" rel="stylesheet">
+  <!-- Compiled CSS -->
+  {% assets "main_styles" %}
+	  <link href="{{ ASSET_URL }}" rel="stylesheet">
+  {% endassets %}
+  <!-- Font Awesome 5 Icons -->
+  <script src="https://use.fontawesome.com/releases/v5.0.0/js/all.js" crossorigin="anonymous"></script> 
+  <!-- Custom Fonts --> 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+</head>

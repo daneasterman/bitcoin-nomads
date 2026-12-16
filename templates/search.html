@@ -1,0 +1,12 @@
+<form class="search_form" method="get">
+	<div class="input_wrapper">
+		<i class="fas fa-search search-icon"></i> 
+		<input class="input_search" type="search" 
+					name="search" placeholder="Search" 
+					maxlength="50" id="id_q"
+					hx-get="/search"
+					hx-trigger="keyup changed delay:500ms, search"
+					hx-target="#listings"
+					hx-indicator=".loading_spinner">
+	</div>
+</form>
