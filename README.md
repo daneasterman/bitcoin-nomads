@@ -1,4 +1,4 @@
-## Flask Portfolio Stripe Boilerplate
+## bitcoin-nomads (repo name): bitcoinerplaces.co
 
 1. Install all dependencies from requirements file: `pip install -r requirements.txt`
 
