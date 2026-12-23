@@ -30,35 +30,19 @@ AIRTABLE_BASE_ID = os.getenv("AIRTABLE_BASE_ID")
 TABLE_NAME = "listings"
 TABLE = Table(AIRTABLE_SECRET_TOKEN, AIRTABLE_BASE_ID, TABLE_NAME)
 
-def get_categories():
-	all_latest_records = TABLE.all(sort=["-Created"])
-	all_cats = [rec["fields"]["Location"] for rec in all_latest_records]
-	unique_cats = list(OrderedDict.fromkeys(all_cats))
-	return unique_cats
-
 @app.route("/")
 def index():
 	listings = TABLE.all(sort=["-Created"])
-	return render_template("base.html", listings=listings, categories=get_categories())
-
-@app.route("/location/<cat>")
-def filter_by_category(cat):
-	formula = match({"Location": cat})
-	filtered_listings = TABLE.all(sort=["-Created"], formula=formula)
-	return render_template("base.html",
-												listings=filtered_listings, 
-												categories=get_categories(), 
-												cat_url=cat)
+	return render_template("base.html", listings=listings)
 
 def search_formula():
-	query = request.args.get('search')
-	title_query = FIND(LOWER(STR_VALUE(query)), LOWER(FIELD('Title')))
+	query = request.args.get('search')	
 	location_query = FIND(LOWER(STR_VALUE(query)), LOWER(FIELD('Location')))
 	description_query = FIND(LOWER(STR_VALUE(query)), LOWER(FIELD('Description')))
-	full_query = OR(title_query, location_query, description_query)
+	full_query = OR(location_query, description_query)
 	return full_query
 
 @app.route("/search/", methods=["GET"])
 def run_search():
 	search_records = TABLE.all(formula=search_formula())
-	return render_template("portfolio.html", listings=search_records)
+	return render_template("content.html", listings=search_records)
