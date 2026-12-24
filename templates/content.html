@@ -1,52 +1,42 @@
 <div id="listings" class="listings_wrapper">
-
 	{% for l in listings %}
-	<div class="listings_item">		
-		<img
-			class="listings_img" 
+	{% set sunshine = l.fields.get('Annual sunshine hours') %}
+	{% set wifi = l.fields.get('Average Wi-Fi speed (Mbps)') %}
+	{% set monthly_cost = l.fields.get('Average cost of living per month') %}
+	<div class="listings_item">
+		<img class="listings_img" width="720" height="480" alt=""
 			src="{{ url_for('static', filename='img/cities/' ~ l.fields.Image) }}">
-		
-		<div class="lower_wrapper">
 
-			{% set sunshine = l.fields.get('Annual sunshine hours') %}
-			{% set wifi = l.fields.get('Average Wi-Fi speed (Mbps)') %}
-			{% set monthly_cost = l.fields.get('Average cost of living per month') %}
-			{% if sunshine is not none or wifi is not none %}
-
+		<div class="listings_overlay">
 			<div class="listings_metrics">
-
-				<p class="listings_title">{{l.fields.Location}}</p>
-				
-				{% if monthly_cost is not none %}
-				<strong class="listings_cost">{{ '${:,.0f}'.format(monthly_cost) }} <span>/ mo</span></strong>
-				{% endif %}
-
-
 				{% if sunshine is not none %}
-				<div class="listings_metric">
-					<i class="fas fa-sun" aria-hidden="true"></i>
-					<span><strong>{{ '{:,.0f}'.format(sunshine) }}</strong></span>
+				<div class="listings_metric" role="group" aria-label="Annual sunshine hours">
+					<i class="far fa-sun" aria-hidden="true"></i>
+					<div class="listings_metric_value">
+						<strong>{{ '{:,.0f}'.format(sunshine) }}<span class="listings_sunshine_period"> / yr</span></strong>
+					</div>
 				</div>
 				{% endif %}
 
 				{% if wifi is not none %}
 				<div class="listings_metric listings_wifi" role="group" aria-label="Wi-Fi speed">
 					<i class="fas fa-wifi" aria-hidden="true"></i>
-					<div class="listings_wifi_value">
+					<div class="listings_metric_value">
 						<strong>{{ '{:,.0f}'.format(wifi) }}</strong>
 						<span>Mbps</span>
 					</div>
 				</div>
 				{% endif %}
-
 			</div>
-			{% endif %}
 
-			
+			<p class="listings_title">{{ l.fields.Location }}</p>
 
-			
+			<div class="listings_footer">
+				{% if monthly_cost is not none %}
+				<strong class="listings_cost">{{ '${:,.0f}'.format(monthly_cost) }} <span>/ mo</span></strong>
+				{% endif %}
+			</div>
 		</div>
 	</div>
 	{% endfor %}
-
 </div>

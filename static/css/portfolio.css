@@ -18,39 +18,48 @@ h2.section_title {
 }
 
 .listings_item {
-	display: flex;
-	flex-direction: column;	
-	align-items: center;
+	position: relative;
 	flex: 0 1 360px;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 0.75rem;
 	box-shadow: 2px 3px 2px rgb(0 0 0 / 5%);
-	background-color: white;
-	padding-bottom: 1.25rem;
-	margin: 0 1.25rem 4rem 1.25rem
+	background-color: #2f1d58;
+	margin: 0 1.25rem 4rem;
 }
 
-.listings_img { margin-bottom: 0.75rem; }
-
-.lower_wrapper {
-	display: flex;
-	padding: 1rem;
+.listings_img {
+	display: block;
 	width: 100%;
+	height: auto;
+}
+
+.listings_overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
-	text-align: left;
+	padding: 0.875rem 1rem;
+	color: #fff;
+	background: linear-gradient(180deg, rgb(25 16 44 / 35%), rgb(25 16 44 / 18%) 50%, rgb(25 16 44 / 38%));
+	text-shadow: 0 1px 4px rgb(0 0 0 / 75%);
+}
+
+.listings_metrics, .listings_footer {
+	display: flex;
+	flex: 1;
 }
 
 .listings_metrics {
-	display: flex;
-	flex-direction: column;
 	align-items: flex-start;
 	gap: 0.5rem;
-	margin-bottom: 1rem;
 }
 
 .listings_metric {
 	display: flex;
 	align-items: center;
 	gap: 0.35rem;
+	font-size: 1.25rem;
 }
 
 .listings_metric strong, .listings_cost {
@@ -58,27 +67,40 @@ h2.section_title {
 	font-variant-numeric: tabular-nums;
 }
 
-.listings_wifi { font-size: 1.25rem; }
+.listings_wifi { margin-left: auto; }
 
-.listings_wifi_value {
+.listings_metric_value {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	line-height: 1.1;
 }
 
-.listings_wifi_value span { font-size: 0.75rem; }
+.listings_wifi .listings_metric_value { align-items: center; }
 
-.listings_cost {
-	margin: 0.75rem 0 0;
-	font-size: 1.25rem;
+.listings_metric_value span {
+	font-size: 0.75rem;
+	font-weight: 400;
 }
 
+.listings_metric_value .listings_sunshine_period {
+	margin-top: 0.25rem;
+	font-size: inherit;
+}
+
+.listings_footer {
+	justify-content: flex-end;
+	align-items: flex-end;
+}
+
+.listings_cost { font-size: 1.25rem; }
 .listings_cost span { font-weight: 400; }
 
 .listings_title {
-	font-weight: 500;
-	font-size: 1.3rem;
+	font-size: 1.875rem;
+	font-weight: 700;
+	line-height: 1.15;
+	text-align: center;
 }
 
 .listings_subtitle {
