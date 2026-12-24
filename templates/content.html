@@ -1,6 +1,6 @@
 <div id="listings" class="listings_wrapper">
 	{% for l in listings %}
-	{% set sunshine = l.fields.get('Annual sunshine hours') %}
+	{% set sunshine = l.fields.get('Average sunshine hours per day') %}
 	{% set wifi = l.fields.get('Average Wi-Fi speed (Mbps)') %}
 	{% set monthly_cost = l.fields.get('Average cost of living per month') %}
 	<div class="listings_item">
@@ -10,10 +10,10 @@
 		<div class="listings_overlay">
 			<div class="listings_metrics">
 				{% if sunshine is not none %}
-				<div class="listings_metric" role="group" aria-label="Annual sunshine hours">
+				<div class="listings_metric" role="group" aria-label="Average sunshine hours per day">
 					<i class="far fa-sun" aria-hidden="true"></i>
 					<div class="listings_metric_value">
-						<strong>{{ '{:,.0f}'.format(sunshine) }}<span class="listings_sunshine_period"> / yr</span></strong>
+						<strong>{{ '{:.1f}'.format(sunshine) }} hrs<span class="listings_sunshine_period"> / day</span></strong>
 					</div>
 				</div>
 				{% endif %}
