@@ -18,7 +18,7 @@ css_bundle = Bundle('css/globals.css',
 										'css/hero.css',
 										'css/categories.css',
 										'css/search.css',
-										'css/portfolio.css',										
+										'css/content.css',
 										'css/footer.css',
 										filters='cssmin', output='css/styles.css')
 
