@@ -1,4 +1,5 @@
 <div id="listings" class="listings_wrapper">
+
 	{% for l in listings %}
 	<div class="listings_item">		
 		<img
@@ -6,13 +7,46 @@
 			src="{{ url_for('static', filename='img/cities/' ~ l.fields.Image) }}">
 		
 		<div class="lower_wrapper">
-			<p class="listings_title">{{l.fields.Location}}</p>
-			<p class="listings_subtitle">
-				{{ l.fields.Description }}
-			</p>
-			<span class="listings_pill">{{l.fields.Location}}</span>
+
+			{% set sunshine = l.fields.get('Annual sunshine hours') %}
+			{% set wifi = l.fields.get('Average Wi-Fi speed (Mbps)') %}
+			{% set monthly_cost = l.fields.get('Average cost of living per month') %}
+			{% if sunshine is not none or wifi is not none %}
+
+			<div class="listings_metrics">
+
+				<p class="listings_title">{{l.fields.Location}}</p>
+				
+				{% if monthly_cost is not none %}
+				<strong class="listings_cost">{{ '${:,.0f}'.format(monthly_cost) }} <span>/ mo</span></strong>
+				{% endif %}
+
+
+				{% if sunshine is not none %}
+				<div class="listings_metric">
+					<i class="fas fa-sun" aria-hidden="true"></i>
+					<span><strong>{{ '{:,.0f}'.format(sunshine) }}</strong></span>
+				</div>
+				{% endif %}
+
+				{% if wifi is not none %}
+				<div class="listings_metric listings_wifi" role="group" aria-label="Wi-Fi speed">
+					<i class="fas fa-wifi" aria-hidden="true"></i>
+					<div class="listings_wifi_value">
+						<strong>{{ '{:,.0f}'.format(wifi) }}</strong>
+						<span>Mbps</span>
+					</div>
+				</div>
+				{% endif %}
+
+			</div>
+			{% endif %}
+
+			
+
+			
 		</div>
 	</div>
 	{% endfor %}
-</div>
+
 </div>

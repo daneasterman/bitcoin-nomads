@@ -33,14 +33,52 @@ h2.section_title {
 .lower_wrapper {
 	display: flex;
 	padding: 1rem;
+	width: 100%;
 	flex-direction: column;
-	align-items: center;
+	align-items: flex-start;
+	text-align: left;
 }
+
+.listings_metrics {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.listings_metric {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.listings_metric strong, .listings_cost {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.listings_wifi { font-size: 1.25rem; }
+
+.listings_wifi_value {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	line-height: 1.1;
+}
+
+.listings_wifi_value span { font-size: 0.75rem; }
+
+.listings_cost {
+	margin: 0.75rem 0 0;
+	font-size: 1.25rem;
+}
+
+.listings_cost span { font-weight: 400; }
 
 .listings_title {
 	font-weight: 500;
-	font-size: 1.3rem;	
-	margin-bottom: 1rem;
+	font-size: 1.3rem;
 }
 
 .listings_subtitle {
