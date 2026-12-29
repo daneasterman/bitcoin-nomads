@@ -3,6 +3,7 @@
 	{% set sunshine = l.fields.get('Average sunshine hours per day') %}
 	{% set wifi = l.fields.get('Average Wi-Fi speed (Mbps)') %}
 	{% set monthly_cost = l.fields.get('Average cost of living per month') %}
+	{% set current_weather = weather.get(l.fields.Location|default('')|trim|lower) %}
 	<div class="listings_item">
 		<img class="listings_img" width="720" height="480" alt=""
 			src="{{ url_for('static', filename='img/cities/' ~ l.fields.Image) }}">
@@ -32,6 +33,15 @@
 			<p class="listings_title">{{ l.fields.Location }}</p>
 
 			<div class="listings_footer">
+				{% if current_weather %}
+				<div class="listings_metric listings_weather">
+					<span aria-hidden="true">{{ current_weather.icon }}</span>
+					<div class="listings_metric_value">
+						<strong>{{ current_weather.temperature }}°C</strong>
+						<span>{{ current_weather.condition }}</span>
+					</div>
+				</div>
+				{% endif %}
 				{% if monthly_cost is not none %}
 				<strong class="listings_cost">{{ '${:,.0f}'.format(monthly_cost) }} <span>/ mo</span></strong>
 				{% endif %}

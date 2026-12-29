@@ -5,6 +5,7 @@ from pyairtable import Table
 from pyairtable.formulas import match, FIND, FIELD, LOWER, STR_VALUE, OR
 from collections import OrderedDict
 from dotenv import load_dotenv
+from weather import get_current_weather
 
 load_dotenv()
 
@@ -33,7 +34,7 @@ TABLE = Table(AIRTABLE_SECRET_TOKEN, AIRTABLE_BASE_ID, TABLE_NAME)
 @app.route("/")
 def index():
 	listings = TABLE.all(sort=["-Created"])
-	return render_template("base.html", listings=listings)
+	return render_template("base.html", listings=listings, weather=get_current_weather() if listings else {})
 
 def search_formula():
 	query = request.args.get('search')	
@@ -45,4 +46,5 @@ def search_formula():
 @app.route("/search/", methods=["GET"])
 def run_search():
 	search_records = TABLE.all(formula=search_formula())
-	return render_template("content.html", listings=search_records)
+	return render_template("content.html", listings=search_records,
+		weather=get_current_weather() if search_records else {})

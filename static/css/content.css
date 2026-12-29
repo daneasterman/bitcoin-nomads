@@ -91,7 +91,10 @@ h2.section_title {
 .listings_footer {
 	justify-content: flex-end;
 	align-items: flex-end;
+	gap: 0.5rem;
 }
+
+.listings_weather { margin-right: auto; }
 
 .listings_cost { font-size: 1.25rem; }
 .listings_cost span { font-weight: 400; }
